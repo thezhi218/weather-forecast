@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>天气预报</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="clear">
+
+<div class="container">
+
+  <!-- 搜索栏 -->
+  <div class="search-wrap">
+    <input id="cityInput" placeholder="🔍 输入城市名，如：Beijing、上海、Tokyo…" autocomplete="off">
+    <button onclick="search()" title="搜索">🔍</button>
+  </div>
+
+  <!-- 快捷城市 -->
+  <div class="cities">
+    <button onclick="searchCity('Beijing')">北京</button>
+    <button onclick="searchCity('Shanghai')">上海</button>
+    <button onclick="searchCity('Guangzhou')">广州</button>
+    <button onclick="searchCity('Chengdu')">成都</button>
+    <button onclick="searchCity('Hangzhou')">杭州</button>
+    <button onclick="searchCity('Shenzhen')">深圳</button>
+    <button onclick="searchCity('Tokyo')">东京</button>
+    <button onclick="searchCity('New York')">纽约</button>
+    <button onclick="locate()" class="btn-locate">📍 定位</button>
+  </div>
+
+  <!-- 天气内容 -->
+  <div class="hidden" id="content">
+
+    <!-- 实时天气 -->
+    <div class="card now-card">
+      <div class="location" id="locationText"></div>
+      <div class="condition" id="weatherIcon"></div>
+      <div class="temp-block">
+        <span class="temp" id="tempNow"></span>
+        <span class="unit">°C</span>
+      </div>
+      <div class="desc" id="weatherDesc"></div>
+      <div class="details">
+        <div class="detail-item">
+          <div class="val" id="feelsLike">--</div>
+          <div class="lbl">体感温度</div>
+        </div>
+        <div class="detail-item">
+          <div class="val" id="humidity">--</div>
+          <div class="lbl">湿度</div>
+        </div>
+        <div class="detail-item">
+          <div class="val" id="windSpeed">--</div>
+          <div class="lbl">风速 km/h</div>
+        </div>
+        <div class="detail-item">
+          <div class="val" id="visibility">--</div>
+          <div class="lbl">能见度 km</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 三天预报 -->
+    <div class="card forecast-card">
+      <h3>📅 未来三天</h3>
+      <div class="forecast-row" id="forecastRow"></div>
+    </div>
+  </div>
+
+  <!-- 加载态 -->
+  <div id="loading" class="msg hidden">
+    <div class="spinner"></div>
+    <p>查询中…</p>
+  </div>
+
+  <!-- 错误态 -->
+  <div id="error" class="msg hidden">
+    <div class="icon">😵</div>
+    <p id="errorText">查询失败</p>
+  </div>
+
+  <!-- 空态 -->
+  <div id="empty" class="msg">
+    <div class="icon">🌤️</div>
+    <p>搜索城市查看天气</p>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
